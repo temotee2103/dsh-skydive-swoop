@@ -1,6 +1,6 @@
 {
   "name": "dsh-swoop",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "private": false,
   "type": "module",
   "description": "Swoop — real-time computer-use agent for DeepSeek Harness. See the screen, speak or type, and it clicks and types for you on Windows, macOS and Linux.",
@@ -23,11 +23,11 @@
     "assets"
   ],
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+    "dsh": ">=0.2.1-rc.2 <0.5.0-0"
   },
   "license": "MIT",
   "scripts": {
-    "test": "node --test tests/engine.test.mjs tests/bridge.e2e.test.mjs",
+    "test": "node --test tests/",
     "test:unit": "node --test tests/engine.test.mjs",
     "test:e2e": "node --test tests/bridge.e2e.test.mjs",
     "verify": "node scripts/verify.mjs"

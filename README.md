@@ -30,6 +30,12 @@ it watches your screen, listens to you, and drives the mouse and keyboard for yo
 
 ---
 
+## What's new in v0.18 — DSH 0.4 compatibility
+
+- Declared compatibility extended: `engines.dsh` is now `>=0.2.1-rc.2 <0.5.0-0` (adds DSH Desktop **0.4.0-rc.2**); tested loading the host/client halves under DSH 0.4.0-rc.2 (see Field verification / Verification).
+- Verified the DSH 0.4 runtime APIs Swoop depends on still exist with compatible shapes: `llm.prepareCall(config, signal)` (LlmCallConfig with provider/model/maxTokens/reasoningEffort), `llm.resolveModelInfo(provider, model)`, `attachments.saveImage({data, mediaType, name})`, `textToSpeech.resolve/synthesize`, `host webServer.registerUpgrade`.
+- `npm test` now runs the whole suite (`node --test tests/`, 125 tests incl. live relay, commands, voice-local, numbered overlay, bridge E2E).
+
 ## What's new in v0.17 — numbered overlay + realtime voice channel (BYO key, off by default)
 
 - **Numbered overlay in Swoop Mode**: after `show numbers` (or reloading from snapshot) the client draws blue number badges over the screen at the candidate positions (screenshot coords → vw/vh using `settings.screenshotWidth`, SH = SW×0.6667); label truncated at 8 chars; cleared by `cancel numbers`, stop or error; hidden when leaving Swoop Mode. 10 vm tests (tests/client-numbers.test.mjs).
