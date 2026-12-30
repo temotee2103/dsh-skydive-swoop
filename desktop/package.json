@@ -1,5 +1,5 @@
 {
-  "name": "dsh-swoop-desktop",
+  "name": "dsh-skydive-swoop-desktop",
   "version": "0.1.0",
   "private": true,
   "description": "Standalone Electron shell for Swoop: tray, Ctrl+Space bar, Esc stop and local quick commands without DSH or a model.",

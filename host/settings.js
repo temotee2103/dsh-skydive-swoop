@@ -1,4 +1,4 @@
-/** Persistent Swoop settings: ~/.dsh/dsh-swoop-settings.json (atomic writes, cached in memory). */
+/** Persistent Skydive Swoop settings: ~/.dsh/dsh-skydive-swoop-settings.json (atomic writes, cached in memory). */
 import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -40,7 +40,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   showStatusChip: true,
 });
 
-export const SETTINGS_FILE = path.join(os.homedir(), '.dsh', 'dsh-swoop-settings.json');
+export const SETTINGS_FILE = path.join(os.homedir(), '.dsh', 'dsh-skydive-swoop-settings.json');
+const LEGACY_SETTINGS_FILE = path.join(os.homedir(), '.dsh', 'dsh-swoop-settings.json');
 
 const bool = { kind: 'boolean' };
 const num = (min, max, int = false) => ({ kind: 'number', min, max, int });
@@ -130,8 +131,9 @@ function applyPatch(base, patch) {
 
 function readFileSettings() {
   try {
-    if (!existsSync(SETTINGS_FILE)) return {};
-    const parsed = JSON.parse(readFileSync(SETTINGS_FILE, 'utf8').replace(/^\uFEFF/, ''));
+    const file = existsSync(SETTINGS_FILE) ? SETTINGS_FILE : LEGACY_SETTINGS_FILE;
+    if (!existsSync(file)) return {};
+    const parsed = JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
     return parsed;
   } catch {
@@ -142,7 +144,7 @@ function readFileSettings() {
 function writeAtomic(settings) {
   const dir = path.dirname(SETTINGS_FILE);
   mkdirSync(dir, { recursive: true });
-  const tmp = path.join(dir, `.dsh-swoop-settings.${process.pid}.${Date.now()}.tmp`);
+  const tmp = path.join(dir, `.dsh-skydive-swoop-settings.${process.pid}.${Date.now()}.tmp`);
   try {
     writeFileSync(tmp, JSON.stringify(settings, null, 2) + '\n', 'utf8');
     renameSync(tmp, SETTINGS_FILE);

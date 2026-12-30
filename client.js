@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-swoop',
+  id: 'dsh-skydive-swoop',
   factory(require) {
     'use strict';
 

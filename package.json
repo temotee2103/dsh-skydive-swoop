@@ -1,6 +1,6 @@
 {
-  "name": "dsh-swoop",
-  "version": "0.18.0",
+  "name": "dsh-skydive-swoop",
+  "version": "0.19.0",
   "private": false,
   "type": "module",
   "description": "Swoop — real-time computer-use agent for DeepSeek Harness. See the screen, speak or type, and it clicks and types for you on Windows, macOS and Linux.",
@@ -56,10 +56,10 @@
   "author": "temotee2103",
   "repository": {
     "type": "git",
-    "url": "https://github.com/temotee2103/dsh-swoop.git"
+    "url": "https://github.com/temotee2103/dsh-skydive-swoop.git"
   },
-  "homepage": "https://github.com/temotee2103/dsh-swoop#readme",
+  "homepage": "https://github.com/temotee2103/dsh-skydive-swoop#readme",
   "bugs": {
-    "url": "https://github.com/temotee2103/dsh-swoop/issues"
+    "url": "https://github.com/temotee2103/dsh-skydive-swoop/issues"
   }
 }

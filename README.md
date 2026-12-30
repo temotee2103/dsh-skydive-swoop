@@ -2,7 +2,9 @@
 
 <img src="assets/icon-180.png" width="112" alt="Swoop" />
 
-# Swoop
+# dsh-skydive-swoop
+
+*Skydive Swoop*
 
 **Say it. Watch it happen. Your computer, at the speed of thought.**
 
@@ -12,11 +14,11 @@ it watches your screen, listens to you, and drives the mouse and keyboard for yo
 
 <h3>🇲🇾 Made in Malaysia · proudly built by a Malaysian</h3>
 
-[![GitHub stars](https://img.shields.io/github/stars/temotee2103/dsh-swoop?style=flat-square&color=5ba8ff)](https://github.com/temotee2103/dsh-swoop/stargazers)
-[![License](https://img.shields.io/github/license/temotee2103/dsh-swoop?style=flat-square)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/temotee2103/dsh-skydive-swoop?style=flat-square&color=5ba8ff)](https://github.com/temotee2103/dsh-skydive-swoop/stargazers)
+[![License](https://img.shields.io/github/license/temotee2103/dsh-skydive-swoop?style=flat-square)](LICENSE)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-3ddc84?style=flat-square)](#platform-backends)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.2-7c6bff?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
-[![Version](https://img.shields.io/badge/version-0.9.2-5ba8ff?style=flat-square)](https://github.com/temotee2103/dsh-swoop/releases)
+[![Version](https://img.shields.io/badge/version-0.19.0-5ba8ff?style=flat-square)](https://github.com/temotee2103/dsh-skydive-swoop/releases)
 
 <img src="docs/images/hero.jpg" width="900" alt="Swoop Mode inside DeepSeek Harness — one orb and a listening chip in the header" />
 
@@ -29,6 +31,12 @@ it watches your screen, listens to you, and drives the mouse and keyboard for yo
 </div>
 
 ---
+
+## What's new in v0.19 — renamed to dsh-skydive-swoop
+
+- Package, plugin bundle id, client module id, locale titles and repository renamed from `dsh-swoop` to **`dsh-skydive-swoop`** (display name **Skydive Swoop**).
+- Internal API route `/api/swoop/*`, overlay slot `swoop.overlay` and the browser history key stay unchanged; settings move to `~/.dsh/dsh-skydive-swoop-settings.json` with fallback read of the old `dsh-swoop-settings.json`.
+- Reinstall in the desktop profile as `dsh-skydive-swoop`.
 
 ## What's new in v0.18 — DSH 0.4 compatibility
 
@@ -55,7 +63,7 @@ it watches your screen, listens to you, and drives the mouse and keyboard for yo
 
 ## Field verification (v0.15.0)
 
-- **Real model, live host**: an observe-only task ran through the running DSH host with the configured default model `deepseek-official/deepseek-flash` — 1 step, `lastError: null`, raw reply `{"action":"done","summary":"当前前台是 Microsoft Edge 浏览器，正在显示 GitHub 上的 temotee2103/dsh-swoop 仓库页面。"}` (an earlier call in the same session returned prose instead of JSON — real-model flakiness, recorded in docs/VERIFICATION.md).
+- **Real model, live host**: an observe-only task ran through the running DSH host with the configured default model `deepseek-official/deepseek-flash` — 1 step, `lastError: null`, raw reply `{"action":"done","summary":"当前前台是 Microsoft Edge 浏览器，正在显示 GitHub 上的 temotee2103/dsh-skydive-swoop 仓库页面。"}` (an earlier call in the same session returned prose instead of JSON — real-model flakiness, recorded in docs/VERIFICATION.md).
 - **Global emergency hotkey, real key press**: Ctrl+Alt+Esc sent via keybd_event → bridge emitted `{"event":"emergency","name":"hotkey"}` in **172.3 ms** (PASS).
 - **Real-desktop drag & paste**: own temporary Tk window through the real bridge — paste of Chinese + emoji + newline matched exactly; drag press=1/moves=24/release=1 with 0.00 px endpoint error; clipboard restored; bridge exit 0 (PASS).
 - **GitHub Actions**: CI on the v0.14.0 push — windows-latest, ubuntu-latest, macos-latest all success.
@@ -161,14 +169,14 @@ There is no top bar, no chat drawer, no screen mirror and **no text input**. Key
 
 **From the DSH Web UI (recommended)**
 
-1. Plugins → **Add plugin** → paste `https://github.com/temotee2103/dsh-swoop` → Install → Enable.
+1. Plugins → **Add plugin** → paste `https://github.com/temotee2103/dsh-skydive-swoop` → Install → Enable.
 2. A round **orb** appears at the top-centre of the DSH window. Click it. Allow microphone access the first time.
 
 **Manual / development**
 
 ```bash
-git clone https://github.com/temotee2103/dsh-swoop
-# in the DSH prompt: plugin_manager install_bundle <path to the dsh-swoop folder>, or
+git clone https://github.com/temotee2103/dsh-skydive-swoop
+# in the DSH prompt: plugin_manager install_bundle <path to the dsh-skydive-swoop folder>, or
 #   Plugins → Add plugin → local directory → choose the folder
 ```
 
